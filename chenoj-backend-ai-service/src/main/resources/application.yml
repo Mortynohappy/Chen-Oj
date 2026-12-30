@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: chenoj-backend-ai-service
+  profiles:
+    active: dev
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  # 和其他服务共享同一个 Redis Session（cookie path=/api）
+  session:
+    store-type: redis
+    timeout: 2592000
+  redis:
+    database: 1
+    host: localhost
+    port: 6379
+    timeout: 5000
+  servlet:
+    multipart:
+      max-file-size: 10MB
+
+server:
+  address: 0.0.0.0
+  port: 8105
+  servlet:
+    context-path: /api/ai
+    session:
+      cookie:
+        max-age: 2592000
+        path: /api
+
+
+# AI 配置：key 走环境变量，不要提交到 git
+ai:
+  api-key: ${AI_API_KEY:}
+  base-url: ${AI_BASE_URL:}
+  model: ${AI_MODEL:}
+  temperature: 0.3
+  max-tokens: 4096
+  daily-limit: 20
+  max-history: 10
+  max-code-length: 6000
